@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miles Apart, Hearts Together — LDR Experience Survey</title>
+  <meta name="description" content="Help us build something truly special for long-distance couples. Share your LDR experience and be the first to know when we launch." />
+  <meta property="og:title" content="Miles Apart, Hearts Together — Shape the Future of LDR" />
+  <meta property="og:description" content="We're building something for couples like yours. Tell us your story." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  Starfield Canvas
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  Floating particles
+  <div class="particles" aria-hidden="true" id="particles"></div>
+
+  <section id="hero-section" class="section active">
+    <div class="hero-content">
+      <div class="hero-badge">✦ Something is coming ✦</div>
+      <h1 class="hero-title">
+        <span class="title-line">Miles Apart,</span>
+        <em class="title-line accent">Hearts Together.</em>
+      </h1>
+      <p class="hero-subtitle">
+        We're building something extraordinary for couples who love across distances.<br/>
+        But first — we need to hear <em>your</em> story.
+      </p>
+      <div class="mystery-box">
+        <div class="mystery-icon">🔮</div>
+        <p class="mystery-text">
+          This survey isn't just questions.<br/>
+          <strong>It's the first chapter of something you'll both want to be part of.</strong>
+        </p>
+      </div>
+      <button id="start-survey-btn" class="cta-button" aria-label="Begin the survey">
+        <span class="btn-text">Begin Your Story</span>
+        <span class="btn-icon">→</span>
+      </button>
+      <p class="hero-hint">~5 minutes · Anonymous · Worth it 💫</p>
+    </div>
+    <div class="hero-image-wrap" aria-hidden="true">
+      <img src="hero-bg.png" alt="" class="hero-img" />
+      <div class="hero-img-overlay"></div>
+    </div>
+  </section>
+
+  <section id="survey-section" class="section hidden" aria-label="Survey">
+
+    Progress bar
+    <div class="progress-bar-wrap" role="progressbar" aria-label="Survey progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-wrap">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-label" id="progress-label">Step 1 of 8</span>
+    </div>
+
+    Survey card container
+    <div class="survey-container" id="survey-container">
+
+      STEP 1
+      <div class="survey-step active" data-step="1" id="step-1">
+        <div class="step-eyebrow">Chapter I · The Distance</div>
+        <h2 class="step-question">How far apart are you and your partner right now?</h2>
+        <p class="step-hint">Every kilometre holds a story.</p>
+        <div class="options-grid" role="group" aria-label="Distance options">
+          <button class="option-btn" data-value="same-country" id="opt-1-1">
+            <span class="opt-icon">🗺️</span>
+            <span class="opt-label">Same country,<br/>different cities</span>
+          </button>
+          <button class="option-btn" data-value="neighboring" id="opt-1-2">
+            <span class="opt-icon">✈️</span>
+            <span class="opt-label">Neighboring<br/>countries</span>
+          </button>
+          <button class="option-btn" data-value="continents" id="opt-1-3">
+            <span class="opt-icon">🌍</span>
+            <span class="opt-label">Different<br/>continents</span>
+          </button>
+          <button class="option-btn" data-value="timezone-chaos" id="opt-1-4">
+            <span class="opt-icon">🌐</span>
+            <span class="opt-label">Opposite sides<br/>of the world</span>
+          </button>
+        </div>
+        <div class="step-nav">
+          <div></div>
+          <button class="next-btn" data-next="2" id="next-1" disabled>Continue <span>→</span></button>
+        </div>
+      </div>
+
+      STEP 2
+      <div class="survey-step hidden" data-step="2" id="step-2">
+        <div class="step-eyebrow">Chapter II · The Timeline</div>
+        <h2 class="step-question">How long have you been doing the long-distance thing?</h2>
+        <p class="step-hint">Time means something different when you're counting days to the next visit.</p>
+        <div class="options-grid" role="group" aria-label="Duration options">
+          <button class="option-btn" data-value="under-6m" id="opt-2-1">
+            <span class="opt-icon">🌱</span>
+            <span class="opt-label">Less than<br/>6 months</span>
+          </button>
+          <button class="option-btn" data-value="6m-1y" id="opt-2-2">
+            <span class="opt-icon">🌿</span>
+            <span class="opt-label">6 months –<br/>1 year</span>
+          </button>
+          <button class="option-btn" data-value="1y-3y" id="opt-2-3">
+            <span class="opt-icon">🌳</span>
+            <span class="opt-label">1 – 3 years</span>
+          </button>
+          <button class="option-btn" data-value="3y-plus" id="opt-2-4">
+            <span class="opt-icon">🏔️</span>
+            <span class="opt-label">3+ years<br/>(veteran 🫡)</span>
+          </button>
+        </div>
+        <div class="step-nav">
+          <button class="back-btn" data-back="1">← Back</button>
+          <button class="next-btn" data-next="3" id="next-2" disabled>Continue <span>→</span></button>
+        </div>
+      </div>
+
+      STEP 3
+      <div class="survey-step hidden" data-step="3" id="step-3">
+        <div class="step-eyebrow">Chapter III · The Hardest Part</div>
+        <h2 class="step-question">What's the single hardest thing about your LDR?</h2>
+        <p class="step-hint">Be honest. This one matters most for what we're building.</p>
+        <div class="options-grid options-grid--tall" role="group" aria-label="Challenge options">
+          <button class="option-btn" data-value="timezone" id="opt-3-1">
+            <span class="opt-icon">⏰</span>
+            <span class="opt-label">Time zone gaps &<br/>scheduling calls</span>
+          </button>
+          <button class="option-btn" data-value="intimacy" id="opt-3-2">
+            <span class="opt-icon">🤝</span>
+            <span class="opt-label">Feeling physically<br/>disconnected</span>
+          </button>
+          <button class="option-btn" data-value="routine" id="opt-3-3">
+            <span class="opt-icon">📅</span>
+            <span class="opt-label">No shared daily<br/>routine or rituals</span>
+          </button>
+          <button class="option-btn" data-value="trust" id="opt-3-4">
+            <span class="opt-icon">💬</span>
+            <span class="opt-label">Communication<br/>breaking down</span>
+          </button>
+          <button class="option-btn" data-value="uncertainty" id="opt-3-5">
+            <span class="opt-icon">🌫️</span>
+            <span class="opt-label">Uncertainty about<br/>the "end date"</span>
+          </button>
+          <button class="option-btn" data-value="loneliness" id="opt-3-6">
+            <span class="opt-icon">🌙</span>
+            <span class="opt-label">Loneliness in<br/>the small moments</span>
+          </button>
+        </div>
+        <div class="step-nav">
+          <button class="back-btn" data-back="2">← Back</button>
+          <button class="next-btn" data-next="4" id="next-3" disabled>Continue <span>→</span></button>
+        </div>
+      </div>
+
+      STEP 4
+      <div class="survey-step hidden" data-step="4" id="step-4">
+        <div class="step-eyebrow">Chapter IV · The Rituals</div>
+        <h2 class="step-question">Which of these do you and your partner actually do to stay connected?</h2>
+        <p class="step-hint">Select all that apply — multiple choices welcome.</p>
+        <div class="options-grid options-grid--wide" role="group" aria-label="Connection ritual options">
+          <button class="option-btn multi" data-value="watch-together" id="opt-4-1">
+            <span class="opt-icon">🎬</span>
+            <span class="opt-label">Watch movies<br/>together online</span>
+          </button>
+          <button class="option-btn multi" data-value="goodnight-texts" id="opt-4-2">
+            <span class="opt-icon">💌</span>
+            <span class="opt-label">Daily good morning/<br/>goodnight texts</span>
+          </button>
+          <button class="option-btn multi" data-value="surprise-gifts" id="opt-4-3">
+            <span class="opt-icon">🎁</span>
+            <span class="opt-label">Surprise care<br/>packages / gifts</span>
+          </button>
+          <button class="option-btn multi" data-value="voice-notes" id="opt-4-4">
+            <span class="opt-icon">🎙️</span>
+            <span class="opt-label">Voice notes &<br/>audio messages</span>
+          </button>
+          <button class="option-btn multi" data-value="online-dates" id="opt-4-5">
+            <span class="opt-icon">☕</span>
+            <span class="opt-label">Virtual dates<br/>(dinner, coffee, etc.)</span>
+          </button>
+          <button class="option-btn multi" data-value="shared-playlist" id="opt-4-6">
+            <span class="opt-icon">🎵</span>
+            <span class="opt-label">Shared playlists<br/>or spotify sessions</span>
+          </button>
+        </div>
+        <div class="step-nav">
+          <button class="back-btn" data-back="3">← Back</button>
+          <button class="next-btn" data-next="5" id="next-4" disabled>Continue <span>→</span></button>
+        </div>
+      </div>
+
+      STEP 5
+      <div class="survey-step hidden" data-step="5" id="step-5">
+        <div class="step-eyebrow">Chapter V · The Magic Moment</div>
+        <h2 class="step-question">When did you last feel truly <em>close</em> to your partner despite the distance?</h2>
+        <p class="step-hint">What was happening? Paint us a picture — even just a few words.</p>
+        <div class="textarea-wrap">
+          <textarea
+            id="magic-moment-text"
+            class="styled-textarea"
+            rows="4"
+            maxlength="400"
+            placeholder="E.g. "We were on a video call and they fell asleep with me still on screen. I just watched them for a while and felt… weirdly complete.""
+            aria-label="Describe your close moment"
+          ></textarea>
+          <div class="char-count"><span id="char-count">0</span>/400</div>
+        </div>
+        <div class="step-nav">
+          <button class="back-btn" data-back="4">← Back</button>
+          <button class="next-btn" data-next="6" id="next-5" disabled>Continue <span>→</span></button>
+        </div>
+      </div>
+
+      STEP 6
+      <div class="survey-step hidden" data-step="6" id="step-6">
+        <div class="step-eyebrow">Chapter VI · The Dream Feature</div>
+        <h2 class="step-question">If we could build you ONE magical tool for your relationship — what would it be?</h2>
+        <p class="step-hint">Think big. This is exactly what we're here for.</p>
+        <div class="options-grid options-grid--tall" role="group" aria-label="Dream feature options">
+          <button class="option-btn" data-value="sync-heartbeat" id="opt-6-1">
+            <span class="opt-icon">💓</span>
+            <span class="opt-label">Feel each other's<br/>heartbeat in real time</span>
+          </button>
+          <button class="option-btn" data-value="shared-world" id="opt-6-2">
+            <span class="opt-icon">🌐</span>
+            <span class="opt-label">A shared virtual<br/>space just for two</span>
+          </button>
+          <button class="option-btn" data-value="timezone-rituals" id="opt-6-3">
+            <span class="opt-icon">⏳</span>
+            <span class="opt-label">Smart daily ritual<br/>planner across zones</span>
+          </button>
+          <button class="option-btn" data-value="memory-vault" id="opt-6-4">
+            <span class="opt-icon">📸</span>
+            <span class="opt-label">A private memory vault<br/>you build together</span>
+          </button>
+          <button class="option-btn" data-value="countdown" id="opt-6-5">
+            <span class="opt-icon">📆</span>
+            <span class="opt-label">Countdown to reunion<br/>with shared milestones</span>
+          </button>
+          <button class="option-btn" data-value="surprise-mode" id="opt-6-6">
+            <span class="opt-icon">🎭</span>
+            <span class="opt-label">Surprise mode — plan<br/>secret moments for them</span>
+          </button>
+        </div>
+        <div class="step-nav">
+          <button class="back-btn" data-back="5">← Back</button>
+          <button class="next-btn" data-next="7" id="next-6" disabled>Continue <span>→</span></button>
+        </div>
+      </div>
+
+      STEP 7
+      <div class="survey-step hidden" data-step="7" id="step-7">
+        <div class="step-eyebrow">Chapter VII · The Future</div>
+        <h2 class="step-question">How confident are you that your relationship will close the distance someday?</h2>
+        <p class="step-hint">No judgment here — just honest curiosity.</p>
+        <div class="slider-wrap">
+          <input
+            type="range"
+            id="confidence-slider"
+            class="ldr-slider"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Confidence level 0 to 100"
+          />
+          <div class="slider-labels">
+            <span>😟 Not sure</span>
+            <span id="slider-value-display">50%</span>
+            <span>We've got this 💪</span>
+          </div>
+          <div class="slider-mood" id="slider-mood">
+            <span id="mood-emoji">🌤️</span>
+            <span id="mood-text">Cautiously optimistic</span>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="back-btn" data-back="6">← Back</button>
+          <button class="next-btn" data-next="8" id="next-7">Continue <span>→</span></button>
+        </div>
+      </div>
+
+      STEP 8
+      <div class="survey-step hidden" data-step="8" id="step-8">
+        <div class="step-eyebrow">Chapter VIII · The Beginning</div>
+        <h2 class="step-question">Want to be among the very first to experience what we're building?</h2>
+        <p class="step-hint">Drop your email and we'll reach out when the magic is ready. No spam — we promise on the distance. 🌍</p>
+        <div class="email-form-wrap">
+          <div class="input-group">
+            <label for="your-name" class="input-label">Your first name</label>
+            <input
+              type="text"
+              id="your-name"
+              class="styled-input"
+              placeholder="What should we call you?"
+              autocomplete="given-name"
+            />
+          </div>
+          <div class="input-group">
+            <label for="your-email" class="input-label">Your email address</label>
+            <input
+              type="email"
+              id="your-email"
+              class="styled-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+          </div>
+          <div class="input-group checkbox-group">
+            <label class="checkbox-label" for="share-partner">
+              <input type="checkbox" id="share-partner" />
+              <span class="checkbox-custom"></span>
+              <span>I'd love to share this survey with my partner too</span>
+            </label>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="back-btn" data-back="7">← Back</button>
+          <button class="submit-btn" id="submit-btn">Submit &amp; Join the Waitlist ✨</button>
+        </div>
+      </div>
+
+    </div><!-- /survey-container -->
+  </section>
+
+  <section id="thankyou-section" class="section hidden" aria-label="Thank you">
+    <div class="thankyou-content">
+      <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
+      <div class="ty-icon">💌</div>
+      <h2 class="ty-title">Your story has been received.</h2>
+      <p class="ty-subtitle">
+        Thank you for trusting us with a piece of your relationship.<br/>
+        What you shared just shaped what comes next.
+      </p>
+      <div class="ty-teaser">
+        <div class="teaser-dot"></div>
+        <p><strong>We're building something that understands long-distance love from the inside.</strong><br/>
+        You'll be among the very first to see it.</p>
+        <div class="teaser-dot"></div>
+      </div>
+      <p class="ty-hint">Watch your inbox. The wait will be worth it. 🌙</p>
+      <button class="cta-button secondary" id="share-btn" onclick="shareLink()">
+        <span class="btn-text">Share with your partner</span>
+        <span class="btn-icon">♥</span>
+      </button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
